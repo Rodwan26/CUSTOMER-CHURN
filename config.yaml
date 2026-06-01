@@ -1,0 +1,42 @@
+data:
+  raw_path: "data/dirty_data.csv"
+  original_path: "data/WA_Fn-UseC_-Telco-Customer-Churn.csv"
+  test_size: 0.2
+
+preprocessing:
+  numerical: ["SeniorCitizen", "tenure", "MonthlyCharges", "TotalCharges"]
+  categorical:
+    - gender
+    - Partner
+    - Dependents
+    - PhoneService
+    - MultipleLines
+    - InternetService
+    - OnlineSecurity
+    - OnlineBackup
+    - DeviceProtection
+    - TechSupport
+    - StreamingTV
+    - StreamingMovies
+    - Contract
+    - PaperlessBilling
+    - PaymentMethod
+
+model:
+  random_forest:
+    n_estimators: [100, 200]
+    max_depth: [10, 15, null]
+    cv_folds: 5
+    scoring: "recall"
+    class_weight: "balanced"
+
+  xgboost:
+    n_estimators: 200
+    max_depth: 5
+    learning_rate: 0.1
+    subsample: 0.8
+    colsample_bytree: 0.8
+
+  threshold_tuning: [0.2, 0.25, 0.3, 0.35, 0.4, 0.5]
+
+random_seed: 42
